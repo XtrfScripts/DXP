@@ -1,0 +1,138 @@
+-- Remodified By XTRFScripts | Dark Spawner
+if getgenv().XTRF_SPAWNER_UI_LOADED then return end
+getgenv().XTRF_SPAWNER_UI_LOADED = true
+
+-- ✅ Load Spawner (darkdark/dark repo)
+local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkdark/dark/-/raw/main/Spawner.lua"))()
+
+-- ✅ Load Rayfield
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+-- Get Lists
+local Pets = Spawner.GetPets and Spawner.GetPets() or {}
+local Seeds = Spawner.GetSeeds and Spawner.GetSeeds() or {}
+local Eggs = Spawner.GetEggs and Spawner.GetEggs() or {}
+
+-- Create Window
+local Window = Rayfield:CreateWindow({
+    Name = "Remodified By XTRFScripts | DaveXPauline Spawner",
+    LoadingTitle = "DaveXPauline Spawner",
+    LoadingSubtitle = "Remodified by XTRFScripts",
+    ConfigurationSaving = { Enabled = false },
+    Discord = { Enabled = false },
+    KeySystem = false
+})
+
+-- State
+local State = {
+    SelectedPet = "",
+    PetKg = "1",
+    PetAge = "1",
+    SelectedSeed = "",
+    SelectedEgg = ""
+}
+
+------------------------------------------------
+-- PET TAB
+------------------------------------------------
+local PetTab = Window:CreateTab("Pet Spawner", 4483362458)
+
+PetTab:CreateDropdown({
+    Name = "Select Pet",
+    Options = Pets,
+    CurrentOption = Pets[1] or "",
+    Callback = function(Value)
+        State.SelectedPet = Value[1] or ""
+    end
+})
+PetTab:CreateInput({
+    Name = "Pet Weight (KG)",
+    PlaceholderText = "1",
+    Callback = function(Value) State.PetKg = Value end
+})
+PetTab:CreateInput({
+    Name = "Pet Age",
+    PlaceholderText = "1",
+    Callback = function(Value) State.PetAge = Value end
+})
+PetTab:CreateButton({
+    Name = "Spawn Pet",
+    Callback = function()
+        local name, kg, age = State.SelectedPet, tonumber(State.PetKg) or 1, tonumber(State.PetAge) or 1
+        if name ~= "" and Spawner and Spawner.SpawnPet then
+            Spawner.SpawnPet(name, kg, age)
+            Rayfield:Notify({ Title = "Adding Attributes...", Content = "Spawned!", Duration = 3 })
+        else
+            Rayfield:Notify({ Title = "Error", Content = "Select a pet first!", Duration = 3 })
+        end
+    end
+})
+
+------------------------------------------------
+-- SEED TAB
+------------------------------------------------
+local SeedTab = Window:CreateTab("Seed Spawner", 4483362458)
+
+SeedTab:CreateDropdown({
+    Name = "Select Seed",
+    Options = Seeds,
+    CurrentOption = Seeds[1] or "",
+    Callback = function(Value)
+        State.SelectedSeed = Value[1] or ""
+    end
+})
+SeedTab:CreateButton({
+    Name = "Spawn Seed",
+    Callback = function()
+        local name = State.SelectedSeed
+        if name ~= "" and Spawner and Spawner.SpawnSeed then
+            Spawner.SpawnSeed(name)
+            Rayfield:Notify({ Title = "Adding Attributes...", Content = "Spawned!", Duration = 3 })
+        else
+            Rayfield:Notify({ Title = "Error", Content = "Select a seed first!", Duration = 3 })
+        end
+    end
+})
+SeedTab:CreateButton({
+    Name = "Spin",
+    Callback = function()
+        local name = State.SelectedSeed
+        if name ~= "" and Spawner and Spawner.Spin then
+            Spawner.Spin(name)
+            Rayfield:Notify({ Title = "Adding Attributes...", Content = "Spawned!", Duration = 3 })
+        else
+            Rayfield:Notify({ Title = "Error", Content = "Select a seed first!", Duration = 3 })
+        end
+    end
+})
+
+------------------------------------------------
+-- EGG TAB
+------------------------------------------------
+local EggTab = Window:CreateTab("Egg Spawner", 4483362458)
+
+EggTab:CreateDropdown({
+    Name = "Select Egg",
+    Options = Eggs,
+    CurrentOption = Eggs[1] or "",
+    Callback = function(Value)
+        State.SelectedEgg = Value[1] or ""
+    end
+})
+EggTab:CreateButton({
+    Name = "Spawn Egg",
+    Callback = function()
+        local name = State.SelectedEgg
+        if name ~= "" and Spawner and Spawner.SpawnEgg then
+            Spawner.SpawnEgg(name)
+            Rayfield:Notify({ Title = "Adding Attributes...", Content = "Spawned!", Duration = 3 })
+        else
+            Rayfield:Notify({ Title = "Error", Content = "Select an egg first!", Duration = 3 })
+        end
+    end
+})
+
+------------------------------------------------
+-- Notify loaded
+------------------------------------------------
+Rayfield:Notify({ Title = "Dark Spawner", Content = "Loaded successfully!", Duration = 3 })
